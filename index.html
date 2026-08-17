@@ -1,0 +1,1916 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Desi Kitchen Bahawalpur | Ghar Ka Khana</title>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --glass-bg: rgba(255, 255, 255, 0.08);
+            --glass-border: rgba(255, 255, 255, 0.18);
+            --glass-highlight: rgba(255, 255, 255, 0.25);
+            --primary: #FF6B6B;
+            --secondary: #4ECDC4;
+            --accent: #FFE66D;
+            --dark: #0a0a0a;
+            --darker: #050505;
+            --text: #ffffff;
+            --text-muted: rgba(255, 255, 255, 0.7);
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: var(--darker);
+            color: var(--text);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Animated Background */
+        .ambient-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.5;
+            animation: float 20s infinite ease-in-out;
+        }
+
+        .orb-1 {
+            width: 600px;
+            height: 600px;
+            background: linear-gradient(135deg, #FF6B6B, #FF8E53);
+            top: -200px;
+            right: -200px;
+            animation-delay: 0s;
+        }
+
+        .orb-2 {
+            width: 500px;
+            height: 500px;
+            background: linear-gradient(135deg, #4ECDC4, #44A08D);
+            bottom: -150px;
+            left: -150px;
+            animation-delay: -5s;
+        }
+
+        .orb-3 {
+            width: 400px;
+            height: 400px;
+            background: linear-gradient(135deg, #A8EDEA, #FED6E3);
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            animation-delay: -10s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(30px, -30px) scale(1.1); }
+            66% { transform: translate(-20px, 20px) scale(0.9); }
+        }
+
+        /* Noise Texture */
+        .noise {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0.03;
+            z-index: -1;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 1.5rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .logo {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            letter-spacing: -1px;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            backdrop-filter: blur(10px);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+            background: var(--glass-bg);
+            padding: 0.8rem 2rem;
+            border-radius: 100px;
+            border: 1px solid var(--glass-border);
+            backdrop-filter: blur(20px);
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-muted);
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--text);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .location-badge {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--glass-bg);
+            padding: 0.6rem 1.2rem;
+            border-radius: 100px;
+            border: 1px solid var(--glass-border);
+            font-size: 0.85rem;
+            color: var(--accent);
+            backdrop-filter: blur(10px);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(255, 230, 109, 0.4); }
+            50% { box-shadow: 0 0 20px 5px rgba(255, 230, 109, 0.2); }
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 8rem 5% 4rem;
+            position: relative;
+            gap: 4rem;
+        }
+
+        .hero-content {
+            flex: 1;
+            max-width: 600px;
+            z-index: 2;
+        }
+
+        .hero-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            padding: 0.6rem 1.2rem;
+            border-radius: 100px;
+            font-size: 0.85rem;
+            color: var(--accent);
+            margin-bottom: 2rem;
+            backdrop-filter: blur(10px);
+            animation: slideIn 0.8s ease;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(-30px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .hero h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 4.5rem;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+            letter-spacing: -2px;
+        }
+
+        .hero h1 span {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            position: relative;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--text-muted);
+            margin-bottom: 2.5rem;
+            line-height: 1.8;
+            max-width: 500px;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .stat {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .stat-number {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--text), var(--text-muted));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn-glass {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            color: var(--text);
+            padding: 1rem 2.5rem;
+            border-radius: 100px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            backdrop-filter: blur(20px);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-glass::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, var(--glass-highlight), transparent);
+            transition: left 0.5s;
+        }
+
+        .btn-glass:hover::before {
+            left: 100%;
+        }
+
+        .btn-glass:hover {
+            transform: translateY(-3px);
+            border-color: var(--primary);
+            box-shadow: 0 20px 40px rgba(255, 107, 107, 0.2);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), #FF8E53);
+            border: none;
+            box-shadow: 0 10px 30px rgba(255, 107, 107, 0.3);
+        }
+
+        .btn-primary:hover {
+            box-shadow: 0 20px 40px rgba(255, 107, 107, 0.4);
+        }
+
+        /* Hero Visual */
+        .hero-visual {
+            flex: 1;
+            position: relative;
+            height: 600px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .glass-card {
+            position: absolute;
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            overflow: hidden;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+
+        .glass-card:hover {
+            transform: scale(1.05) translateY(-10px);
+            z-index: 10;
+        }
+
+        .card-main {
+            width: 400px;
+            height: 500px;
+            z-index: 3;
+            animation: floatCard 6s ease-in-out infinite;
+        }
+
+        .card-secondary {
+            width: 280px;
+            height: 350px;
+            z-index: 2;
+            right: -50px;
+            top: 50px;
+            animation: floatCard 6s ease-in-out infinite;
+            animation-delay: -2s;
+        }
+
+        .card-tertiary {
+            width: 220px;
+            height: 280px;
+            z-index: 1;
+            left: -30px;
+            bottom: 50px;
+            animation: floatCard 6s ease-in-out infinite;
+            animation-delay: -4s;
+        }
+
+        @keyframes floatCard {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(2deg); }
+        }
+
+        .glass-card img {
+            width: 100%;
+            height: 70%;
+            object-fit: cover;
+        }
+
+        .card-content {
+            padding: 1.5rem;
+        }
+
+        .card-tag {
+            display: inline-block;
+            background: rgba(255, 107, 107, 0.2);
+            color: var(--primary);
+            padding: 0.3rem 0.8rem;
+            border-radius: 100px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .card-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 0.3rem;
+        }
+
+        .card-price {
+            color: var(--accent);
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        /* Floating Elements */
+        .floating-badge {
+            position: absolute;
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            padding: 1rem 1.5rem;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            animation: floatBadge 4s ease-in-out infinite;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .badge-1 {
+            top: 20%;
+            left: -80px;
+            animation-delay: 0s;
+        }
+
+        .badge-2 {
+            bottom: 20%;
+            right: -60px;
+            animation-delay: -2s;
+        }
+
+        @keyframes floatBadge {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        .badge-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--secondary), #44A08D);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        /* Comparison Section */
+        .comparison {
+            padding: 8rem 5%;
+            position: relative;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 5rem;
+        }
+
+        .section-tag {
+            display: inline-block;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            padding: 0.5rem 1.5rem;
+            border-radius: 100px;
+            font-size: 0.85rem;
+            color: var(--secondary);
+            margin-bottom: 1.5rem;
+            backdrop-filter: blur(10px);
+        }
+
+        .section-header h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .section-header p {
+            color: var(--text-muted);
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .compare-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .compare-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(30px);
+            border: 1px solid var(--glass-border);
+            border-radius: 32px;
+            padding: 3rem;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.5s ease;
+        }
+
+        .compare-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--glass-highlight), transparent);
+        }
+
+        .compare-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--glass-highlight);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.4);
+        }
+
+        .hotel-card {
+            border-color: rgba(255, 107, 107, 0.3);
+        }
+
+        .desi-card {
+            border-color: rgba(78, 205, 196, 0.3);
+            background: linear-gradient(135deg, rgba(78, 205, 196, 0.1), var(--glass-bg));
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .card-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+        }
+
+        .hotel-card .card-icon {
+            background: rgba(255, 107, 107, 0.2);
+        }
+
+        .desi-card .card-icon {
+            background: rgba(78, 205, 196, 0.2);
+        }
+
+        .card-header h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+
+        .card-header span {
+            display: block;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            font-weight: 400;
+        }
+
+        .feature-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            background: rgba(255,255,255,0.03);
+            border-radius: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .feature-item:hover {
+            background: rgba(255,255,255,0.06);
+            transform: translateX(5px);
+        }
+
+        .feature-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            flex-shrink: 0;
+        }
+
+        .hotel-card .feature-icon {
+            background: rgba(255, 107, 107, 0.15);
+            color: #FF6B6B;
+        }
+
+        .desi-card .feature-icon {
+            background: rgba(78, 205, 196, 0.15);
+            color: #4ECDC4;
+        }
+
+        .vs-orb {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            width: 100px;
+            height: 100px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            z-index: 10;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+            animation: pulseVs 2s ease-in-out infinite;
+        }
+
+        @keyframes pulseVs {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(255,255,255,0.1); }
+            50% { box-shadow: 0 0 0 20px rgba(255,255,255,0); }
+        }
+
+        /* Menu Section */
+        .menu-section {
+            padding: 8rem 5%;
+            background: linear-gradient(180deg, transparent, rgba(78, 205, 196, 0.05), transparent);
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            max-width: 1400px;
+            margin: 4rem auto 0;
+        }
+
+        .menu-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 28px;
+            overflow: hidden;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            group: true;
+        }
+
+        .menu-card::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, transparent, rgba(255,255,255,0.1), transparent);
+            opacity: 0;
+            transition: opacity 0.5s;
+        }
+
+        .menu-card:hover::after {
+            opacity: 1;
+        }
+
+        .menu-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            border-color: var(--glass-highlight);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.4);
+        }
+
+        .menu-image {
+            height: 240px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .menu-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .menu-card:hover .menu-image img {
+            transform: scale(1.15);
+        }
+
+        .menu-badge {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            padding: 0.5rem 1rem;
+            border-radius: 100px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--accent);
+            z-index: 2;
+        }
+
+        .menu-content {
+            padding: 2rem;
+        }
+
+        .menu-meta {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .meta-tag {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        .menu-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .menu-desc {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+
+        .menu-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .menu-price {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .add-btn {
+            width: 45px;
+            height: 45px;
+            border-radius: 14px;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            color: var(--text);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1.3rem;
+        }
+
+        .add-btn:hover {
+            background: var(--primary);
+            border-color: var(--primary);
+            transform: scale(1.1) rotate(90deg);
+        }
+
+        /* Bahawalpur Special */
+        .bwp-special {
+            padding: 8rem 5%;
+            position: relative;
+        }
+
+        .bwp-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            max-width: 1200px;
+            margin: 4rem auto 0;
+            align-items: center;
+        }
+
+        .bwp-visual {
+            position: relative;
+            height: 500px;
+        }
+
+        .bwp-card {
+            position: absolute;
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            overflow: hidden;
+            transition: all 0.5s ease;
+        }
+
+        .bwp-card:hover {
+            transform: scale(1.05);
+            z-index: 10;
+        }
+
+        .bwp-main {
+            width: 350px;
+            height: 400px;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 3;
+        }
+
+        .bwp-float-1 {
+            width: 200px;
+            height: 250px;
+            left: 0;
+            top: 0;
+            z-index: 2;
+            animation: floatBwp 5s ease-in-out infinite;
+        }
+
+        .bwp-float-2 {
+            width: 180px;
+            height: 220px;
+            right: 0;
+            bottom: 0;
+            z-index: 2;
+            animation: floatBwp 5s ease-in-out infinite;
+            animation-delay: -2.5s;
+        }
+
+        @keyframes floatBwp {
+            0%, 100% { transform: translateY(0) rotate(-5deg); }
+            50% { transform: translateY(-20px) rotate(5deg); }
+        }
+
+        .bwp-content h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+
+        .bwp-content h3 span {
+            color: var(--accent);
+        }
+
+        .bwp-list {
+            list-style: none;
+            margin: 2rem 0;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .bwp-list li {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        .bwp-list li:hover {
+            transform: translateX(10px);
+            border-color: var(--accent);
+        }
+
+        .bwp-icon {
+            width: 45px;
+            height: 45px;
+            background: linear-gradient(135deg, var(--accent), var(--primary));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+        }
+
+        /* Testimonials */
+        .testimonials {
+            padding: 8rem 5%;
+            background: linear-gradient(180deg, transparent, rgba(255, 107, 107, 0.05), transparent);
+        }
+
+        .testimonial-carousel {
+            display: flex;
+            gap: 2rem;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            padding: 2rem;
+            max-width: 1400px;
+            margin: 4rem auto 0;
+            scrollbar-width: none;
+        }
+
+        .testimonial-carousel::-webkit-scrollbar {
+            display: none;
+        }
+
+        .testimonial-card {
+            flex: 0 0 400px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 28px;
+            padding: 2.5rem;
+            scroll-snap-align: start;
+            transition: all 0.4s ease;
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--glass-highlight);
+        }
+
+        .testimonial-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .testimonial-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 20px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .testimonial-meta h4 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.2rem;
+            margin-bottom: 0.2rem;
+        }
+
+        .testimonial-meta span {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .testimonial-text {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: var(--text-muted);
+            font-style: italic;
+        }
+
+        .stars {
+            color: var(--accent);
+            margin-top: 1.5rem;
+            font-size: 1.2rem;
+        }
+
+        /* CTA Section */
+        .cta {
+            padding: 8rem 5%;
+            text-align: center;
+            position: relative;
+        }
+
+        .cta-glass {
+            max-width: 800px;
+            margin: 0 auto;
+            background: var(--glass-bg);
+            backdrop-filter: blur(40px);
+            border: 1px solid var(--glass-border);
+            border-radius: 40px;
+            padding: 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-glass::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,107,107,0.1) 0%, transparent 70%);
+            animation: rotate 20s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .cta-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .cta h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .cta p {
+            color: var(--text-muted);
+            font-size: 1.2rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .delivery-badges {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .delivery-badge {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid var(--glass-border);
+            padding: 0.8rem 1.5rem;
+            border-radius: 100px;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        /* Footer */
+        footer {
+            padding: 4rem 5%;
+            border-top: 1px solid var(--glass-border);
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 4rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-brand .logo {
+            margin-bottom: 1rem;
+        }
+
+        .footer-brand p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.8;
+        }
+
+        .footer-col h4 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+            color: var(--text);
+        }
+
+        .footer-col ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+
+        .footer-col a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+
+        .footer-col a:hover {
+            color: var(--primary);
+            transform: translateX(5px);
+        }
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 4rem auto 0;
+            padding-top: 2rem;
+            border-top: 1px solid var(--glass-border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .socials {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .social-btn {
+            width: 45px;
+            height: 45px;
+            border-radius: 14px;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-size: 1.2rem;
+        }
+
+        .social-btn:hover {
+            background: var(--primary);
+            border-color: var(--primary);
+            transform: translateY(-5px) rotate(10deg);
+        }
+
+        /* Responsive */
+        @media (max-width: 968px) {
+            .hero {
+                flex-direction: column;
+                text-align: center;
+                padding-top: 10rem;
+            }
+
+            .hero h1 {
+                font-size: 3rem;
+            }
+
+            .hero-visual {
+                width: 100%;
+                height: 500px;
+            }
+
+            .card-main {
+                width: 300px;
+                height: 380px;
+            }
+
+            .card-secondary, .card-tertiary {
+                display: none;
+            }
+
+            .compare-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .vs-orb {
+                position: relative;
+                left: auto;
+                top: auto;
+                transform: none;
+                margin: 2rem auto;
+            }
+
+            .bwp-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .bwp-visual {
+                height: 400px;
+                order: -1;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .nav-links {
+                display: none;
+            }
+        }
+
+        /* Custom Cursor */
+        .cursor {
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--primary);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            transition: all 0.1s ease;
+            mix-blend-mode: difference;
+        }
+
+        .cursor-follower {
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 107, 107, 0.1);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9998;
+            transition: all 0.3s ease;
+        }
+
+        @media (pointer: coarse) {
+            .cursor, .cursor-follower { display: none; }
+        }
+
+        /* Loading Animation */
+        .loader {
+            position: fixed;
+            inset: 0;
+            background: var(--darker);
+            z-index: 10000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.5s, visibility 0.5s;
+        }
+
+        .loader.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .loader-text {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 2rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: pulse 1.5s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Loader -->
+    <div class="loader">
+        <div class="loader-text">Desi Kitchen BWP</div>
+    </div>
+
+    <!-- Custom Cursor -->
+    <div class="cursor"></div>
+    <div class="cursor-follower"></div>
+
+    <!-- Background -->
+    <div class="ambient-bg">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+    <div class="noise"></div>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">
+            <div class="logo-icon">🍽️</div>
+            Desi Kitchen
+        </div>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#compare">Why Us</a></li>
+            <li><a href="#menu">Menu</a></li>
+            <li><a href="#bwp">Bahawalpur Special</a></li>
+            <li><a href="#reviews">Reviews</a></li>
+        </ul>
+        <div class="location-badge">
+            <span>📍</span>
+            <span>Bahawalpur</span>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <div class="hero-tag">
+                <span>🔥</span>
+                <span>Now Delivering in Model Town A, B & University Road</span>
+            </div>
+            <h1>Ghar Ka Khana in <span>Bahawalpur</span></h1>
+            <p>Missing Ammi's cooking while studying at Islamia University? Working late at Civil Hospital? We bring authentic homemade desi food to every corner of Bahawalpur - from Shadman Colony to Qasim Bela.</p>
+            
+            <div class="hero-stats">
+                <div class="stat">
+                    <span class="stat-number">500+</span>
+                    <span class="stat-label">Daily Orders</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number">15min</span>
+                    <span class="stat-label">Avg Delivery</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number">4.9★</span>
+                    <span class="stat-label">Rating</span>
+                </div>
+            </div>
+
+            <div class="hero-buttons">
+                <a href="#order" class="btn-glass btn-primary">
+                    <span>Order Now</span>
+                    <span>→</span>
+                </a>
+                <a href="#menu" class="btn-glass">View Menu</a>
+            </div>
+        </div>
+
+        <div class="hero-visual">
+            <div class="glass-card card-main">
+                <img src="https://kimi-web-img.moonshot.cn/img/recipe52.com/3f68cc42a6e782fc9fd03fc0c5d8937c33454a02.jpg" alt="Chicken Biryani">
+                <div class="card-content">
+                    <span class="card-tag">Bestseller</span>
+                    <div class="card-title">Special Bahawalpur Biryani</div>
+                    <div class="card-price">From Rs. 280</div>
+                </div>
+            </div>
+            
+            <div class="glass-card card-secondary">
+                <img src="https://kimi-web-img.moonshot.cn/img/carameltintedlife.com/8889cf74eb0557655338e0826473ec1ce4fdf5f1.jpg" alt="Mutton Karahi">
+                <div class="card-content">
+                    <span class="card-tag">Chef's Pick</span>
+                    <div class="card-title">Desi Karahi</div>
+                    <div class="card-price">Rs. 480</div>
+                </div>
+            </div>
+
+            <div class="glass-card card-tertiary">
+                <img src="https://kimi-web-img.moonshot.cn/img/www.teaforturmeric.com/41570c5e82382e059c2af2034ed13472c273e6f2.jpg" alt="Doodh Patti">
+                <div class="card-content">
+                    <span class="card-tag">Hot</span>
+                    <div class="card-title">Kadak Chai</div>
+                    <div class="card-price">Rs. 60</div>
+                </div>
+            </div>
+
+            <div class="floating-badge badge-1">
+                <div class="badge-icon">⚡</div>
+                <div>
+                    <div style="font-weight: 700;">Fast Delivery</div>
+                    <div style="font-size: 0.8rem; color: var(--text-muted);">15-20 mins</div>
+                </div>
+            </div>
+
+            <div class="floating-badge badge-2">
+                <div class="badge-icon" style="background: linear-gradient(135deg, var(--primary), #FF8E53);">♥</div>
+                <div>
+                    <div style="font-weight: 700;">Made with Love</div>
+                    <div style="font-size: 0.8rem; color: var(--text-muted);">Home Kitchen</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Comparison Section -->
+    <section class="comparison" id="compare">
+        <div class="section-header">
+            <div class="section-tag">The Desi Kitchen Difference</div>
+            <h2>Why Students Choose Us</h2>
+            <p>See why Islamia University students and Bahawalpur professionals prefer our homemade meals over commercial restaurants</p>
+        </div>
+
+        <div class="compare-grid">
+            <div class="compare-card hotel-card">
+                <div class="card-header">
+                    <div class="card-icon">🏨</div>
+                    <div>
+                        <h3>Hotel Food</h3>
+                        <span>Commercial Restaurants</span>
+                    </div>
+                </div>
+                <ul class="feature-list">
+                    <li class="feature-item">
+                        <div class="feature-icon">✗</div>
+                        <div>Reused oil & dalda ghee</div>
+                    </li>
+                    <li class="feature-item">
+                        <div class="feature-icon">✗</div>
+                        <div>MSG & artificial taste enhancers</div>
+                    </li>
+                    <li class="feature-item">
+                        <div class="feature-icon">✗</div>
+                        <div>Frozen meat & vegetables</div>
+                    </li>
+                    <li class="feature-item">
+                        <div class="feature-icon">✗</div>
+                        <div>Unhygienic commercial kitchens</div>
+                    </li>
+                    <li class="feature-item">
+                        <div class="feature-icon">✗</div>
+                        <div>Expensive (Rs. 400+ per meal)</div>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="vs-orb">VS</div>
+
+            <div class="compare-card desi-card">
+                <div class="card-header">
+                    <div class="card-icon">🏠</div>
+                    <div>
+                        <h3>Desi Kitchen</h3>
+                        <span>Home Cooked with Love</span>
+                    </div>
+                </div>
+                <ul class="feature-list">
+                    <li class="feature-item">
+                        <div class="feature-icon">✓</div>
+                        <div>Pure desi ghee & fresh oil</div>
+                    </li>
+                    <li class="feature-item">
+                        <div class="feature-icon">✓</div>
+                        <div>Natural spices, no chemicals</div>
+                    </li>
+                    <li class="feature-item">
+                        <div class="feature-icon">✓</div>
+                        <div>Fresh halal meat daily</div>
+                    </li>
+                    <li class="feature-item">
+                        <div class="feature-icon">✓</div>
+                        <div>Home kitchen hygiene standards</div>
+                    </li>
+                    <li class="feature-item">
+                        <div class="feature-icon">✓</div>
+                        <div>Student-friendly (Rs. 150+)</div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section class="menu-section" id="menu">
+        <div class="section-header">
+            <div class="section-tag">Our Menu</div>
+            <h2>Bahawalpur's Favorites</h2>
+            <p>Authentic recipes with that special Cholistan touch</p>
+        </div>
+
+        <div class="menu-grid">
+            <div class="menu-card">
+                <div class="menu-image">
+                    <span class="menu-badge">⭐ Popular</span>
+                    <img src="https://kimi-web-img.moonshot.cn/img/recipe52.com/6b6475b4fb1ed3d66c456186c35cacd212b10d31.jpg" alt="Biryani">
+                </div>
+                <div class="menu-content">
+                    <div class="menu-meta">
+                        <span class="meta-tag">🌶️ Spicy</span>
+                        <span class="meta-tag">⏱️ 30 mins</span>
+                    </div>
+                    <h4 class="menu-title">Bahawalpur Special Biryani</h4>
+                    <p class="menu-desc">Fragrant rice with tender chicken, cooked in pure desi ghee with our secret spice blend</p>
+                    <div class="menu-footer">
+                        <span class="menu-price">Rs. 280</span>
+                        <button class="add-btn">+</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="menu-card">
+                <div class="menu-image">
+                    <span class="menu-badge">🔥 Hot</span>
+                    <img src="https://kimi-web-img.moonshot.cn/img/fatimacooks.net/c2f7de5b8e168203292144098e5af9b716a2940f.jpg" alt="Karahi">
+                </div>
+                <div class="menu-content">
+                    <div class="menu-meta">
+                        <span class="meta-tag">🥩 Mutton</span>
+                        <span class="meta-tag">⏱️ 45 mins</span>
+                    </div>
+                    <h4 class="menu-title">Mutton Karahi</h4>
+                    <p class="menu-desc">Traditional desi karahi with fresh tomatoes, ginger, and green chilies from local farms</p>
+                    <div class="menu-footer">
+                        <span class="menu-price">Rs. 480</span>
+                        <button class="add-btn">+</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="menu-card">
+                <div class="menu-image">
+                    <span class="menu-badge">💚 Veg</span>
+                    <img src="https://kimi-web-img.moonshot.cn/img/i0.wp.com/e9733ac9af64ac5a48e30035bab5959eebb562f9.jpg" alt="Paratha">
+                </div>
+                <div class="menu-content">
+                    <div class="menu-meta">
+                        <span class="meta-tag">🌾 Fresh</span>
+                        <span class="meta-tag">⏱️ 15 mins</span>
+                    </div>
+                    <h4 class="menu-title">Desi Ghee Paratha</h4>
+                    <p class="menu-desc">Layered parathas fried in pure desi ghee - crispy outside, soft inside. Perfect with chai!</p>
+                    <div class="menu-footer">
+                        <span class="menu-price">Rs. 50</span>
+                        <button class="add-btn">+</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="menu-card">
+                <div class="menu-image">
+                    <span class="menu-badge">☕</span>
+                    <img src="https://kimi-web-img.moonshot.cn/img/www.teaforturmeric.com/41570c5e82382e059c2af2034ed13472c273e6f2.jpg" alt="Chai">
+                </div>
+                <div class="menu-content">
+                    <div class="menu-meta">
+                        <span class="meta-tag">🥛 Milk</span>
+                        <span class="meta-tag">⏱️ 10 mins</span>
+                    </div>
+                    <h4 class="menu-title">Kadak Doodh Patti</h4>
+                    <p class="menu-desc">Strong milk tea brewed with cardamom - perfect for late night study sessions</p>
+                    <div class="menu-footer">
+                        <span class="menu-price">Rs. 60</span>
+                        <button class="add-btn">+</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="menu-card">
+                <div class="menu-image">
+                    <span class="menu-badge">🍬 Sweet</span>
+                    <img src="https://kimi-web-img.moonshot.cn/img/kitchendiariesbyzubda.com/e2904cd83475c09d0391d6498e4e080425ff7312.jpg" alt="Sohan Halwa">
+                </div>
+                <div class="menu-content">
+                    <div class="menu-meta">
+                        <span class="meta-tag">🥜 Nuts</span>
+                        <span class="meta-tag">⏱️ Ready</span>
+                    </div>
+                    <h4 class="menu-title">Multani Sohan Halwa</h4>
+                    <p class="menu-desc">Authentic Multani sohan halwa with almonds and pistachios - Bahawalpur's favorite dessert!</p>
+                    <div class="menu-footer">
+                        <span class="menu-price">Rs. 200</span>
+                        <button class="add-btn">+</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="menu-card">
+                <div class="menu-image">
+                    <span class="menu-badge">🍽️ Meal</span>
+                    <img src="https://kimi-web-img.moonshot.cn/img/www.teaforturmeric.com/68bb56e47732823df5d6b05de534ccf52e10b343.jpg" alt="Thali">
+                </div>
+                <div class="menu-content">
+                    <div class="menu-meta">
+                        <span class="meta-tag">🍱 Complete</span>
+                        <span class="meta-tag">⏱️ 30 mins</span>
+                    </div>
+                    <h4 class="menu-title">Student Thali</h4>
+                    <p class="menu-desc">Complete meal: 2 parathas, curry, rice, raita & salad. Perfect for hostel students!</p>
+                    <div class="menu-footer">
+                        <span class="menu-price">Rs. 220</span>
+                        <button class="add-btn">+</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bahawalpur Special -->
+    <section class="bwp-special" id="bwp">
+        <div class="section-header">
+            <div class="section-tag">Local Love</div>
+            <h2>Made for Bahawalpur</h2>
+            <p>We understand the unique tastes of Cholistan</p>
+        </div>
+
+        <div class="bwp-grid">
+            <div class="bwp-visual">
+                <div class="bwp-card bwp-float-1">
+                    <img src="https://kimi-web-img.moonshot.cn/img/girlshostelsinmultan.com/89b63e72acec5b40c0d79c8c4f8af497e0a4826d.webp" style="width:100%;height:100%;object-fit:cover;" alt="Students">
+                </div>
+                <div class="bwp-card bwp-main">
+                    <img src="https://kimi-web-img.moonshot.cn/img/t4.ftcdn.net/5dc4afb1b02dba727b0fc5e41efc37e1fcc55ff0.jpg" style="width:100%;height:100%;object-fit:cover;" alt="Bahawalpur">
+                </div>
+                <div class="bwp-card bwp-float-2">
+                    <img src="https://kimi-web-img.moonshot.cn/img/www.geo.tv/a90298c6861dabb6756b0a6c6786b011f046ab68.jpg" style="width:100%;height:100%;object-fit:cover;" alt="University">
+                </div>
+            </div>
+
+            <div class="bwp-content">
+                <h3>Serving <span>Bahawalpur</span> with Love</h3>
+                <p style="color: var(--text-muted); margin-bottom: 2rem; line-height: 1.8;">From the historic streets of Model Town to the bustling University Road, we deliver homemade taste to every corner of the city.</p>
+                
+                <ul class="bwp-list">
+                    <li>
+                        <div class="bwp-icon">🎓</div>
+                        <div>
+                            <div style="font-weight: 700;">Islamia University Students</div>
+                            <div style="font-size: 0.9rem; color: var(--text-muted);">Special discounts for IUB students</div>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="bwp-icon">🏥</div>
+                        <div>
+                            <div style="font-weight: 700;">Civil Hospital Staff</div>
+                            <div style="font-size: 0.9rem; color: var(--text-muted);">Healthy meals for healthcare workers</div>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="bwp-icon">🏠</div>
+                        <div>
+                            <div style="font-weight: 700;">Hostel & PG Residents</div>
+                            <div style="font-size: 0.9rem; color: var(--text-muted);">Daily meal packages available</div>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="bwp-icon">🌙</div>
+                        <div>
+                            <div style="font-weight: 700;">Late Night Delivery</div>
+                            <div style="font-size: 0.9rem; color: var(--text-muted);">Till 2 AM for night owls</div>
+                        </div>
+                    </li>
+                </ul>
+
+                <a href="#order" class="btn-glass btn-primary" style="margin-top: 2rem;">
+                    <span>Order Now</span>
+                    <span>→</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials" id="reviews">
+        <div class="section-header">
+            <div class="section-tag">Reviews</div>
+            <h2>What Bahawalpur Says</h2>
+            <p>Real reviews from real customers across the city</p>
+        </div>
+
+        <div class="testimonial-carousel">
+            <div class="testimonial-card">
+                <div class="testimonial-header">
+                    <div class="testimonial-avatar">AI</div>
+                    <div class="testimonial-meta">
+                        <h4>Ali Imran</h4>
+                        <span>Islamia University, Baghdad Campus</span>
+                    </div>
+                </div>
+                <p class="testimonial-text">"Finally! After 6 months of hostel food, I found Desi Kitchen. Their biryani tastes exactly like my mother's from Lahore. The delivery to Baghdad-ul-Jadeed is super fast too!"</p>
+                <div class="stars">★★★★★</div>
+            </div>
+
+            <div class="testimonial-card">
+                <div class="testimonial-header">
+                    <div class="testimonial-avatar">FS</div>
+                    <div class="testimonial-meta">
+                        <h4>Fatima Sheikh</h4>
+                        <span>Girls Hostel, University Road</span>
+                    </div>
+                </div>
+                <p class="testimonial-text">"As a medical student at QAMC, I need healthy food. Desi Kitchen's thali is perfect - nutritious, tasty, and affordable. The parathas are made in real desi ghee, you can taste the difference!"</p>
+                <div class="stars">★★★★★</div>
+            </div>
+
+            <div class="testimonial-card">
+                <div class="testimonial-header">
+                    <div class="testimonial-avatar">ZR</div>
+                    <div class="testimonial-meta">
+                        <h4>Zain Raza</h4>
+                        <span>Resident, Model Town A</span>
+                    </div>
+                </div>
+                <p class="testimonial-text">"Working at Civil Hospital, I don't have time to cook. Their daily meal subscription is a lifesaver. Fresh food, hygienic packaging, and they remember my 'extra spicy' preference every time!"</p>
+                <div class="stars">★★★★★</div>
+            </div>
+
+            <div class="testimonial-card">
+                <div class="testimonial-header">
+                    <div class="testimonial-avatar">AK</div>
+                    <div class="testimonial-meta">
+                        <h4>Ayesha Khan</h4>
+                        <span>Student, Shadman Colony</span>
+                    </div>
+                </div>
+                <p class="testimonial-text">"The Multani Sohan Halwa is authentic! Reminds me of home. I order their chai and paratha combo every evening during study sessions. Best in Bahawalpur, hands down!"</p>
+                <div class="stars">★★★★★</div>
+            </div>
+
+            <div class="testimonial-card">
+                <div class="testimonial-header">
+                    <div class="testimonial-avatar">HM</div>
+                    <div class="testimonial-meta">
+                        <h4>Hassan Mehmood</h4>
+                        <span>Hostel Life, Qasim Bela</span>
+                    </div>
+                </div>
+                <p class="testimonial-text">"Hostel mess food was killing me. Desi Kitchen's student package is budget-friendly and tastes like ghar ka khana. Their karahi on Fridays is now our hostel tradition!"</p>
+                <div class="stars">★★★★★</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta" id="order">
+        <div class="cta-glass">
+            <div class="cta-content">
+                <h2>Order Now in Bahawalpur</h2>
+                <p>Join 500+ students and professionals who've made Desi Kitchen their daily choice. Free delivery on orders above Rs. 500 in Model Town, University Road & Shadman Colony areas.</p>
+                
+                <div class="hero-buttons" style="justify-content: center;">
+                    <a href="#" class="btn-glass btn-primary">
+                        <span>📱 WhatsApp Order</span>
+                    </a>
+                    <a href="#" class="btn-glass">
+                        <span>📞 0300-1234567</span>
+                    </a>
+                </div>
+
+                <div class="delivery-badges">
+                    <div class="delivery-badge">
+                        <span>🚚</span>
+                        <span>Free Delivery</span>
+                    </div>
+                    <div class="delivery-badge">
+                        <span>⚡</span>
+                        <span>15 Min Delivery</span>
+                    </div>
+                    <div class="delivery-badge">
+                        <span>🎓</span>
+                        <span>Student Discount</span>
+                    </div>
+                    <div class="delivery-badge">
+                        <span>🌙</span>
+                        <span>Late Night Open</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <div class="logo">
+                    <div class="logo-icon">🍽️</div>
+                    Desi Kitchen
+                </div>
+                <p>Bringing the authentic taste of homemade Pakistani food to Bahawalpur. Made with love, served with care. Specializing in meals for students and professionals away from home.</p>
+            </div>
+            
+            <div class="footer-col">
+                <h4>Areas Served</h4>
+                <ul>
+                    <li><a href="#">Model Town A & B</a></li>
+                    <li><a href="#">University Road</a></li>
+                    <li><a href="#">Shadman Colony</a></li>
+                    <li><a href="#">Qasim Bela</a></li>
+                    <li><a href="#">Baghdad Campus Area</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#">Daily Menu</a></li>
+                    <li><a href="#">Student Packages</a></li>
+                    <li><a href="#">Corporate Orders</a></li>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-col">
+                <h4>Contact</h4>
+                <ul>
+                    <li><a href="#">📞 0300-1234567</a></li>
+                    <li><a href="#">📍 Model Town, Bahawalpur</a></li>
+                    <li><a href="#">⏰ 7 AM - 2 AM</a></li>
+                    <li><a href="#">✉️ desikitchen@bwp.com</a></li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <div>© 2026 Desi Kitchen Bahawalpur. All rights reserved.</div>
+            <div class="socials">
+                <a href="#" class="social-btn">📘</a>
+                <a href="#" class="social-btn">📸</a>
+                <a href="#" class="social-btn">🐦</a>
+                <a href="#" class="social-btn">💬</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Remove loader
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.querySelector('.loader').classList.add('hidden');
+            }, 1000);
+        });
+
+        // Custom cursor
+        const cursor = document.querySelector('.cursor');
+        const follower = document.querySelector('.cursor-follower');
+
+        document.addEventListener('mousemove', (e) => {
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+            
+            setTimeout(() => {
+                follower.style.left = e.clientX - 10 + 'px';
+                follower.style.top = e.clientY - 10 + 'px';
+            }, 100);
+        });
+
+        document.querySelectorAll('a, button').forEach(el => {
+            el.addEventListener('mouseenter', () => {
+                cursor.style.transform = 'scale(2)';
+                follower.style.transform = 'scale(1.5)';
+            });
+            el.addEventListener('mouseleave', () => {
+                cursor.style.transform = 'scale(1)';
+                follower.style.transform = 'scale(1)';
+            });
+        });
+
+        // Scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: "0px 0px -50px 0px"
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.menu-card, .testimonial-card, .compare-card').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'all 0.6s ease';
+            observer.observe(el);
+        });
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Parallax effect for orbs
+        document.addEventListener('mousemove', (e) => {
+            const orbs = document.querySelectorAll('.orb');
+            const x = e.clientX / window.innerWidth;
+            const y = e.clientY / window.innerHeight;
+            
+            orbs.forEach((orb, index) => {
+                const speed = (index + 1) * 20;
+                orb.style.transform = `translate(${x * speed}px, ${y * speed}px)`;
+            });
+        });
+
+        // Add to cart animation
+        document.querySelectorAll('.add-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                this.style.transform = 'scale(0.8)';
+                setTimeout(() => {
+                    this.style.transform = 'scale(1.1)';
+                    setTimeout(() => {
+                        this.style.transform = 'scale(1)';
+                    }, 150);
+                }, 100);
+            });
+        });
+    </script>
+
+</body>
+</html>
